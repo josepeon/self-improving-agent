@@ -301,11 +301,13 @@ class FineTuner:
             else:
                 formatted = prompt
 
-            return generate(
-                model,
-                tokenizer,
-                prompt=formatted,
-                max_tokens=max_tokens,
+            return str(
+                generate(
+                    model,
+                    tokenizer,
+                    prompt=formatted,
+                    max_tokens=max_tokens,
+                )
             )
 
         loop = asyncio.get_running_loop()
