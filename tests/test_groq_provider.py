@@ -345,8 +345,14 @@ class TestGroqProviderGptOss:
         )
         provider._client = mock_client
 
-        out = [t async for t in provider.generate_stream([{"role": "user", "content": "Hi"}])]
+        out = [
+            t
+            async for t in provider.generate_stream([{"role": "user", "content": "Hi"}])
+        ]
 
         assert out == ["A", "B"]
-        models = [c.kwargs["model"] for c in mock_client.chat.completions.create.call_args_list]
+        models = [
+            c.kwargs["model"]
+            for c in mock_client.chat.completions.create.call_args_list
+        ]
         assert models == ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
