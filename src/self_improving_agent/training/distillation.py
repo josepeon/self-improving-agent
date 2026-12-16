@@ -72,8 +72,8 @@ class JsonlQuestionPool:
                     row = json.loads(line)
                 except json.JSONDecodeError:
                     continue
-                for field in self.field_names:
-                    val = row.get(field)
+                for name in self.field_names:
+                    val = row.get(name)
                     if isinstance(val, str) and val.strip():
                         yield val.strip()
                         break
